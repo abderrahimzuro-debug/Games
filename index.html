@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlockStrike CS2 Voxel — Offline 3D</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="crosshair"></div>
+  <div id="hitmarker"></div>
+  <div id="banner"></div>
+
+  <div class="hud-top">
+    <span class="score-ct">CT <span id="score-ct">0</span></span>
+    <span class="timer" id="round-timer">01:45</span>
+    <span class="score-t">T <span id="score-t">0</span></span>
+  </div>
+
+  <div class="hud-stats">
+    <div class="pill" id="fps-pill">FPS: --</div>
+    <div class="pill" id="res-pill">RES: --</div>
+    <div class="pill" id="mode-pill">OFFLINE</div>
+  </div>
+
+  <div id="killfeed"></div>
+
+  <div class="hud-bottom">
+    <div class="card">
+      <div class="hp-val" id="hp-val">100</div>
+      <div id="role-label">CT • AK/M4 Voxel</div>
+    </div>
+    <div class="card" style="text-align:left">
+      <div class="ammo-val"><span id="ammo-cur">30</span> / <span id="ammo-res">90</span></div>
+      <div id="weapon-name">M4A4-VOX</div>
+    </div>
+  </div>
+
+  <div id="overlay">
+    <div class="menu">
+      <h1>BlockStrike CS2 Voxel</h1>
+      <p>لعبة 3D بأسلوب المكعبات (Blockpost + CS2) تعمل أوفلاين مع فرق أعداء وأصدقاء بالذكاء الاصطناعي.</p>
+      <div class="grid">
+        <label>
+          الفريق
+          <select id="team-select">
+            <option value="CT">Counter-Terrorists (CT)</option>
+            <option value="T">Terrorists (T)</option>
+          </select>
+        </label>
+        <label>
+          دقة العرض (حتى 2K)
+          <select id="res-select">
+            <option value="1440">2K / 1440p Cap</option>
+            <option value="1080">1080p FHD</option>
+            <option value="2160">4K / Native Cap</option>
+          </select>
+        </label>
+        <label>
+          عدد البوتات لكل فريق
+          <select id="bots-select">
+            <option value="3" selected>3v3 (أداء 120FPS)</option>
+            <option value="5">5v5 (تنافسي)</option>
+          </select>
+        </label>
+        <label>
+          صعوبة الذكاء الاصطناعي
+          <select id="ai-select">
+            <option value="normal" selected>متوازن (تصويري)</option>
+            <option value="hard">شرس (CS2 Pro)</option>
+          </select>
+        </label>
+      </div>
+      <button class="primary" id="start-btn">ابدأ الجولة (قفل المؤشر)</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
